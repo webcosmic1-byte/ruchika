@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="A small page made with a lot of care.">
+    <title>The Prem &amp; Ruchika Connection</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <!-- styles, chhote-chhote files me -->
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="widgets.css">
+    <link rel="stylesheet" href="like.css">
+    <link rel="stylesheet" href="three.css">
+    <link rel="stylesheet" href="certs.css">
+</head>
+<body>
+
+    <audio id="bgm-player" loop preload="none">
+        <source src="bgm.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="loader-spinner">P &amp; R</div>
+            <h2 id="welcome-message">Hello, Ruchika!</h2>
+            <p>Tap anywhere to begin.</p>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">P &amp; R</div>
+        <button id="nav-toggle" aria-label="Menu">☰</button>
+        <ul id="nav-links">
+            <li><a href="#welcome">Welcome</a></li>
+            <li><a href="#story">My Reason</a></li>
+            <li><a href="#quiz">The Quiz</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#like">One Question</a></li>
+            <li><a href="#certs">Certificates</a></li>
+            <li><a href="#message">A Note</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section id="welcome" class="hero-section">
+        <div id="hero-globe" class="hero-globe" aria-hidden="true"></div>
+        <div class="hero-content">
+            <h1>Welcome, Ruchika.</h1>
+            <p>A small page, built entirely around you.</p>
+            <a href="#story" class="cta-button">Start the Journey &rarr;</a>
+            <div class="animated-icon">💖</div>
+        </div>
+    </section>
+
+    <!-- ================= STORY ================= -->
+    <section id="story" class="reasons-section">
+        <h2>Why I Built This for You</h2>
+        <div class="reasons-container reveal">
+            <p>
+                Ruchika, we haven't really spoken yet, but watching you in class has always
+                made me want to do better.
+            </p>
+            <p>
+                I built this page to show you what I admire — your <strong>hard work and dedication</strong>.
+                It is also a way of saying hello using the thing I love most:
+                <strong>programming</strong>.
+            </p>
+            <p class="highlight-line">
+                I hope this is the beginning of our actual story.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section id="quiz" class="quiz-section">
+        <h2>A Few Questions, Just for You</h2>
+        <p>Nothing serious — just things I'd genuinely like to know.</p>
+
+        <div id="quiz-container">
+            <p id="quiz-status">Ready when you are.</p>
+            <button id="start-quiz-btn" class="cta-button">Start Quiz</button>
+        </div>
+
+        <div id="quiz-results" class="hidden">
+            <h3>Thank you.</h3>
+            <p id="score-text">Your answers reached me safely.</p>
+        </div>
+    </section>
+
+    <!-- ================= GAMES ================= -->
+    <section id="games" class="games-section">
+        <h2>Two Small Games</h2>
+        <p>Since you're already here, might as well play something.</p>
+
+        <div class="game-tabs">
+            <button class="tab-btn active" data-game="guess">Number Guess</button>
+            <button class="tab-btn" data-game="rps">Rock Paper Scissors</button>
+        </div>
+
+        <div class="game-panel active" id="game-guess">
+            <h3>Guess the Number</h3>
+            <p class="game-sub">Maine 1 se 100 ke beech ek number socha hai. Koi try limit nahi — jab tak sahi na ho, khelte raho.</p>
+            <div class="game-row">
+                <input type="number" id="guess-input" min="1" max="100" placeholder="Your guess">
+                <button id="guess-btn" class="cta-button">Guess</button>
+            </div>
+            <p id="guess-feedback" class="game-feedback">Make your first guess.</p>
+            <p id="guess-history" class="game-history"></p>
+            <button id="guess-restart" class="ghost-btn">Play Again</button>
+        </div>
+
+        <div class="game-panel" id="game-rps">
+            <h3>Rock Paper Scissors</h3>
+            <p class="game-sub">Bot tumhe harane aaya hai — 70% baar wo tumhari pichhli chal padh leta hai.</p>
+            <div class="rps-choices">
+                <button class="rps-btn" data-move="1">✊ Rock</button>
+                <button class="rps-btn" data-move="2">✋ Paper</button>
+                <button class="rps-btn" data-move="3">✌️ Scissors</button>
+            </div>
+            <div class="rps-score">
+                <div><span id="rps-you">0</span><small>You</small></div>
+                <div class="rps-vs">vs</div>
+                <div><span id="rps-me">0</span><small>Me</small></div>
+            </div>
+            <p id="rps-feedback" class="game-feedback">Pick your move.</p>
+            <button id="rps-restart" class="ghost-btn">Reset</button>
+        </div>
+    </section>
+
+    <!-- ================= LIKE (new) ================= -->
+    <section id="like" class="like-section">
+        <h2>Just One Question</h2>
+        <p>Isko dhyan se jawab dena.</p>
+
+        <div class="like-card" id="like-card">
+            <p class="like-step" id="like-step">Sawaal 1 of 5</p>
+            <div id="like-question">Kya tum mujhe pasand karti ho?</div>
+
+            <div class="like-actions" id="like-actions">
+                <button id="like-yes" class="cta-button">Haan</button>
+                <button id="like-no" class="cta-button">Nahi</button>
+            </div>
+
+            <p class="like-hint" id="like-hint"></p>
+            <div id="like-result" class="hidden"></div>
+        </div>
+    </section>
+
+    <!-- ================= 3D ================= -->
+    <section id="three" class="three-section">
+        <h2>Made With Code</h2>
+        <p>Do cheezein jo maine sirf is page ke liye banayi.</p>
+
+        <div class="three-grid">
+            <div class="three-card reveal">
+                <div class="three-stage" id="stage-heart"></div>
+                <div class="three-meta"><h3>The Heart</h3><span>drag to rotate</span></div>
+            </div>
+
+            <div class="three-card reveal">
+                <div class="three-stage" id="stage-galaxy"></div>
+                <div class="three-meta"><h3>Our Galaxy</h3><span>drag to rotate</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CERTIFICATES ================= -->
+    <section id="certs" class="certs-section">
+        <h2>Certificates</h2>
+        <p>The things I actually sat down and finished.</p>
+
+        <div class="cert-grid">
+            <figure class="cert-card reveal">
+                <picture>
+                    <source srcset="certs/cpp-logic-flow.webp" type="image/webp">
+                    <img src="certs/cpp-logic-flow.jpg"
+                         alt="Certificate of Completion — C++ Logic and Flow, awarded to Prem Prakash"
+                         loading="lazy" data-cert="C++ Logic &amp; Flow">
+                </picture>
+                <figcaption>
+                    <h3>C++ Logic &amp; Flow</h3>
+                    <span>October 2026</span>
+                </figcaption>
+            </figure>
+
+            <figure class="cert-card reveal">
+                <picture>
+                    <source srcset="certs/cpp-oop.webp" type="image/webp">
+                    <img src="certs/cpp-oop.jpg"
+                         alt="Certificate of Completion — C++ Object Oriented Programming, awarded to Prem Prakash"
+                         loading="lazy" data-cert="C++ Object Oriented Programming">
+                </picture>
+                <figcaption>
+                    <h3>C++ Object Oriented Programming</h3>
+                    <span>November 2026</span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <p class="cert-hint">Tap a certificate to see it full size.</p>
+    </section>
+
+    <!-- ================= NOTE + LOCATION ================= -->
+    <section id="message" class="message-section">
+        <h2>A Personal Note</h2>
+        <p class="personal-letter reveal">
+            Ruchika, I built this not just to say hello, but to show you what I actually
+            enjoy doing. Every detail here took time, and it was worth it.
+            I hope it made you smile.
+            <br><br>
+            — Prem Prakash
+        </p>
+
+        <div class="location-card reveal">
+            <h3>Where are you reading this from?</h3>
+            <p>Tap below and allow location. I'd love to see the place this page reached.</p>
+            <button id="location-btn" class="cta-button">Share My Location</button>
+            <p id="location-status" class="status-text"></p>
+            <p id="location-address" class="address-text"></p>
+            <div id="map"></div>
+        </div>
+
+        <ul class="project-list">
+            <li><a href="https://cosmicweb.wuaze.com" target="_blank" rel="noopener" class="project-link">Cosmic Web</a></li>
+            <li><a href="https://anime-infinity.wuaze.com" target="_blank" rel="noopener" class="project-link">Anime Infinity</a></li>
+            <li><a href="https://cosmic-e-commerce.wuaze.com" target="_blank" rel="noopener" class="project-link">Cosmic E-Commerce</a></li>
+            <li><a href="https://cosmic-gang.wuaze.com" target="_blank" rel="noopener" class="project-link">Cosmic Gang</a></li>
+        </ul>
+
+        <a href="mailto:Webcosmic1@gmail.com?subject=I%20saw%20the%20website%20Prem!" class="cta-button message-button">
+            Message Prem &rarr;
+        </a>
+    </section>
+
+    <footer>
+        &copy; 2026 Prem Prakash
+    </footer>
+
+    <button id="back-to-top" title="Go to top" aria-label="Back to top">&uarr;</button>
+
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Certificate preview">
+        <button id="lightbox-close" aria-label="Close">&times;</button>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption"></p>
+    </div>
+
+    <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+    <!-- libraries -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/three@0.137.0/build/three.min.js"></script>
+
+    <!-- app modules -->
+    <script src="app.js"></script>
+    <script src="quiz.js"></script>
+    <script src="location.js"></script>
+    <script src="games.js"></script>
+    <script src="burst.js"></script>
+    <script src="three-core.js"></script>
+    <script src="three-globe.js"></script>
+    <script src="three-heart.js"></script>
+    <script src="three-galaxy.js"></script>
+    <script src="like.js"></script>
+    <script src="lightbox.js"></script>
+</body>
+</html>

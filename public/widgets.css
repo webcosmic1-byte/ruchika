@@ -1,0 +1,250 @@
+/* widgets.css — quiz, games, location card */
+
+/* ---------- quiz ---------- */
+.quiz-section { background-color: var(--accent-color); }
+.quiz-section h2 { color: var(--white); }
+.quiz-section > p { color: rgba(255, 255, 255, 0.95); margin-bottom: 10px; }
+
+#quiz-container {
+    background: var(--white);
+    padding: 32px;
+    border-radius: var(--radius);
+    max-width: 620px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    margin-top: 28px;
+    color: var(--text-color);
+    text-align: left;
+}
+
+#quiz-status {
+    text-align: center;
+    margin-bottom: 18px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+#quiz-container > .cta-button { display: block; margin: 0 auto; }
+
+.question-card {
+    border: 1px solid rgba(165, 125, 138, 0.35);
+    padding: 20px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.question-card .q-number {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+.question-card h3 {
+    font-size: 1.05rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 8px 0 12px;
+    line-height: 1.5;
+}
+
+.question-card input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid rgba(108, 154, 139, 0.4);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    text-align: center;
+}
+
+.question-card input[type="text"]:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+#quiz-submit-btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s;
+}
+
+#quiz-submit-btn:hover { background-color: var(--secondary-color); }
+#quiz-submit-btn:disabled { background-color: #C9BFC1; cursor: not-allowed; }
+
+#quiz-results {
+    background: var(--white);
+    padding: 36px 28px;
+    border-radius: var(--radius);
+    max-width: 620px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    margin-top: 28px;
+}
+
+#quiz-results h3 { font-size: 1.6rem; margin-bottom: 10px; }
+
+.form-error {
+    color: #B23A48;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* ---------- games ---------- */
+.games-section { background-color: var(--background-color); }
+
+.game-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 26px 0 0;
+    background: var(--white);
+    padding: 6px;
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+}
+
+.tab-btn {
+    padding: 10px 26px;
+    border: none;
+    background: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+}
+
+.tab-btn.active { background: var(--primary-color); color: var(--white); }
+
+.game-panel {
+    display: none;
+    background: var(--white);
+    padding: 34px 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 520px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.game-panel.active { display: block; }
+.game-panel h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.game-sub { font-size: 0.92rem; color: #6b6265; margin-bottom: 22px; }
+
+.game-row { display: flex; gap: 10px; justify-content: center; }
+
+.game-row input {
+    flex: 1;
+    max-width: 160px;
+    padding: 12px 14px;
+    border: 2px solid rgba(108, 154, 139, 0.4);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.game-row input:focus { outline: none; border-color: var(--secondary-color); }
+
+.game-feedback { margin-top: 20px; font-weight: 600; min-height: 26px; }
+.game-feedback.good { color: var(--secondary-color); }
+.game-feedback.bad { color: #B23A48; }
+
+.game-history {
+    font-size: 0.85rem;
+    color: #6b6265;
+    margin-top: 6px;
+    word-break: break-word;
+}
+
+.rps-choices { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.rps-btn {
+    padding: 12px 18px;
+    border: 2px solid rgba(165, 125, 138, 0.4);
+    background: var(--white);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.rps-btn:hover { border-color: var(--primary-color); transform: translateY(-2px); }
+
+.rps-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 26px;
+    margin-top: 24px;
+}
+
+.rps-score div { display: flex; flex-direction: column; }
+.rps-score span { font-size: 1.9rem; font-weight: 700; color: var(--primary-color); }
+
+.rps-score small {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b6265;
+}
+
+.rps-vs { color: #B9AFB1; font-size: 0.9rem !important; }
+
+/* ---------- location ---------- */
+.location-card {
+    background: linear-gradient(160deg, var(--background-color), #FDF0F2);
+    border: 1px solid rgba(165, 125, 138, 0.25);
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    max-width: 620px;
+    width: 100%;
+    margin-bottom: 44px;
+}
+
+.location-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.location-card p { font-size: 0.95rem; color: #6b6265; margin-bottom: 18px; }
+
+.status-text { font-size: 0.88rem !important; min-height: 20px; margin-bottom: 6px !important; }
+
+.address-text {
+    font-size: 0.95rem !important;
+    color: var(--text-color) !important;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+#map {
+    height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: height 0.4s ease;
+    margin-top: 0;
+}
+
+#map.visible { height: 280px; margin-top: 16px; }
+.leaflet-container { font-family: inherit; }
+
+@media (max-width: 768px) {
+    #quiz-container, #quiz-results, .game-panel, .location-card { padding: 24px 18px; }
+    .game-tabs { width: 100%; }
+    .tab-btn { flex: 1; padding: 10px 12px; font-size: 0.85rem; }
+}
