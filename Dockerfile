@@ -1,8 +1,8 @@
 # C++ (Crow) backend — Render / Docker
 #
-# NOTE: Crow header ka naam "crow.h" rakha hai, kyunki src/*.cpp me
-# #include "crow.h" hai. Pehle "crow_all.h" naam se download ho raha tha
-# jisse build fail hota.
+# FIX: Crow 1.3.5 standalone Asio use karta hai (#include <asio.hpp>),
+# Boost.Asio nahi. Isliye libboost-all-dev ki jagah libasio-dev chahiye,
+# aur link me -lboost_system hata diya.
 
 FROM debian:bookworm-slim
 
@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         make \
         curl \
         ca-certificates \
-        libboost-all-dev \
+        libasio-dev \
         libcurl4-openssl-dev \
         zlib1g-dev \
         tzdata \
@@ -27,7 +27,7 @@ RUN curl -fsSL -o crow.h \
 COPY src ./src
 COPY public ./public
 
-RUN g++ -O2 -std=c++17 -pthread -I. src/*.cpp -o server -lcurl -lboost_system -lz
+RUN g++ -O2 -std=c++17 -pthread -I. src/*.cpp -o server -lcurl -lz
 
 ENV PORT=8080
 EXPOSE 8080
